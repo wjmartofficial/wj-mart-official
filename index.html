@@ -18,7 +18,7 @@
       padding-bottom: 30px;
     }
 
-    /* --- LAYAR UTAMA (KATALOG) --- */
+    /* Header & Search */
     header {
       background-color: #ffffff;
       padding: 16px 16px 12px;
@@ -71,7 +71,7 @@
       outline: none;
     }
 
-    /* Filter Kategori Pill */
+    /* Filter Kategori */
     .categories {
       display: flex;
       gap: 8px;
@@ -148,8 +148,8 @@
     }
 
     .img-box img {
-      max-width: 90%;
-      max-height: 90%;
+      max-width: 92%;
+      max-height: 92%;
       object-fit: contain;
     }
 
@@ -191,7 +191,7 @@
       line-height: 1.3;
     }
 
-    /* --- LAYAR FULLSCREEN MODAL (DETAIL PRODUK & KERANJANG) --- */
+    /* Fullscreen Modal (Detail & Cart) */
     .fullscreen-modal {
       display: none;
       position: fixed;
@@ -227,7 +227,6 @@
       justify-content: center;
     }
 
-    /* Detail Produk (Layar Kiri pada Gambar) */
     .detail-body {
       padding: 0 20px 20px;
       flex: 1;
@@ -311,7 +310,6 @@
       cursor: pointer;
     }
 
-    /* Keranjang / Cart (Layar Kanan pada Gambar) */
     .cart-header-title {
       font-size: 24px;
       font-weight: 700;
@@ -385,7 +383,7 @@
 </head>
 <body>
 
-  <!-- 1. LAYAR UTAMA (TENGAH PADA GAMBAR) -->
+  <!-- LAYAR UTAMA -->
   <header>
     <div class="top-bar">
       <div class="store-title">WJ Mart Official</div>
@@ -394,23 +392,23 @@
       </button>
     </div>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Cari produk kebutuhan Anda..." onkeyup="renderProducts()">
+      <input type="text" id="searchInput" placeholder="Cari beras, minyak, mie, bumbu..." onkeyup="renderProducts()">
     </div>
     <div class="categories">
       <button class="cat-btn active" onclick="setCategory('all', this)">Semua</button>
       <button class="cat-btn" onclick="setCategory('sembako', this)">Sembako</button>
-      <button class="cat-btn" onclick="setCategory('promo', this)">Promo</button>
-      <button class="cat-btn" onclick="setCategory('lainnya', this)">Lainnya</button>
+      <button class="cat-btn" onclick="setCategory('mie', this)">Mie Instan</button>
+      <button class="cat-btn" onclick="setCategory('bumbu', this)">Bumbu Dapur</button>
     </div>
   </header>
 
   <div class="section-header">
-    <h2>Penawaran & Produk</h2>
+    <h2>Katalog Produk</h2>
   </div>
 
   <div class="katalog" id="productGrid"></div>
 
-  <!-- 2. LAYAR DETAIL PRODUK (KIRI PADA GAMBAR) -->
+  <!-- LAYAR DETAIL PRODUK -->
   <div class="fullscreen-modal" id="detailModal">
     <div>
       <div class="modal-top">
@@ -439,9 +437,10 @@
     </div>
   </div>
 
-  <!-- 3. LAYAR KERANJANG / CART (KANAN PADA GAMBAR) -->
+  <!-- LAYAR KERANJANG / CART -->
   <div class="fullscreen-modal" id="cartModal">
     <div style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
       <div class="modal-top">
         <button class="icon-btn" onclick="closeCart()">&#10005;</button>
-
+        <span style="background: #1d4ed8; color: white; padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: bold;" id="modalCartBadge">0</span>
+      </div>
