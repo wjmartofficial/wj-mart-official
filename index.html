@@ -1,95 +1,447 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk - WJ Mart</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f9;
-            color: #333;
-        }
-        header {
-            background-color: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 30px 15px;
-        }
-        .katalog {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 15px;
-        }
-        .produk {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .produk img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-        .harga {
-            font-size: 18px;
-            font-weight: bold;
-            color: #e67e22;
-            margin: 10px 0;
-        }
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #25D366;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WJ Mart Official</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      padding-bottom: 30px;
+    }
+
+    /* --- LAYAR UTAMA (KATALOG) --- */
+    header {
+      background-color: #ffffff;
+      padding: 16px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .store-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .cart-trigger {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background-color: #f3f4f6;
+      font-size: 14px;
+      color: #1f2937;
+      outline: none;
+    }
+
+    /* Filter Kategori Pill */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #e5e7eb;
+      background-color: #ffffff;
+      color: #4b5563;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    /* Grid Katalog */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 16px 10px;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .katalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .katalog { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .produk-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .img-box {
+      position: relative;
+      width: 100%;
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      background-color: #fafafa;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+
+    .quick-add {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #e5e7eb;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .quick-add:active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b5563;
+      line-height: 1.3;
+    }
+
+    /* --- LAYAR FULLSCREEN MODAL (DETAIL PRODUK & KERANJANG) --- */
+    .fullscreen-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 300;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 10;
+    }
+
+    .icon-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Detail Produk (Layar Kiri pada Gambar) */
+    .detail-body {
+      padding: 0 20px 20px;
+      flex: 1;
+    }
+
+    .detail-img {
+      width: 100%;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .detail-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .detail-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .detail-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .qty-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .qty-pill button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1d4ed8;
+      cursor: pointer;
+    }
+
+    .detail-desc {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .bottom-bar {
+      padding: 16px 20px;
+      border-top: 1px solid #f3f4f6;
+      background: #ffffff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Keranjang / Cart (Layar Kanan pada Gambar) */
+    .cart-header-title {
+      font-size: 24px;
+      font-weight: 700;
+      padding: 0 20px 12px;
+    }
+
+    .cart-list {
+      padding: 0 20px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #f3f4f6;
+      gap: 12px;
+    }
+
+    .cart-row img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f9fafb;
+      padding: 4px;
+    }
+
+    .cart-info {
+      flex: 1;
+    }
+
+    .cart-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cart-info span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+    }
+
+    .cart-footer {
+      padding: 16px 20px;
+      border-top: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+
+    .checkout-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .total-amount {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>Katalog Produk WJ Mart</h1>
-        <p>Pilih produk favorit Anda dan pesan langsung via WhatsApp</p>
-    </header>
-
-    <div class="katalog">
-        
-            <!-- PRODUK 1 -->
-    <div class="produk">
-      <img src="image_e0a7ff08.jpg" alt="Beras Sb">
-      <h3>Beras Sb</h3>
-      <p>Deskripsi singkat mengenai keunggulan produk pertama Anda.</p>
-      <div class="harga">Rp 85.000</div>
-      <a href="https://wa.me" class="btn">Pesan via WA</a>
+  <!-- 1. LAYAR UTAMA (TENGAH PADA GAMBAR) -->
+  <header>
+    <div class="top-bar">
+      <div class="store-title">WJ Mart Official</div>
+      <button class="cart-trigger" onclick="openCart()">
+        🛒 <span id="topCartCount">0</span>
+      </button>
     </div>
-
-    <!-- PRODUK 2 -->
-    <div class="produk">
-      <img src="image_8c5e39c0.jpg" alt="Beras ueenak">
-      <h3>Beras ueenak</h3>
-      <p>Deskripsi singkat mengenai keunggulan produk kedua Anda.</p>
-      <div class="harga">Rp 85.000</div>
-      <a href="https://wa.me" class="btn">Pesan via WA</a>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cari produk kebutuhan Anda..." onkeyup="renderProducts()">
     </div>
-
-    <!-- PRODUK 3 -->
-    <div class="produk">
-      <img src="image_4042d9.jpg" alt="Telor">
-      <h3>Telor</h3>
-      <p>Deskripsi singkat mengenai keunggulan produk ketiga Anda.</p>
-      <div class="harga">Rp 24.000</div>
-      <a href="https://wa.me" class="btn">Pesan via WA</a>
+    <div class="categories">
+      <button class="cat-btn active" onclick="setCategory('all', this)">Semua</button>
+      <button class="cat-btn" onclick="setCategory('sembako', this)">Sembako</button>
+      <button class="cat-btn" onclick="setCategory('promo', this)">Promo</button>
+      <button class="cat-btn" onclick="setCategory('lainnya', this)">Lainnya</button>
     </div>
+  </header>
 
-</html>
+  <div class="section-header">
+    <h2>Penawaran & Produk</h2>
+  </div>
+
+  <div class="katalog" id="productGrid"></div>
+
+  <!-- 2. LAYAR DETAIL PRODUK (KIRI PADA GAMBAR) -->
+  <div class="fullscreen-modal" id="detailModal">
+    <div>
+      <div class="modal-top">
+        <button class="icon-btn" onclick="closeDetail()">&#8592;</button>
+        <span style="font-weight: 600; font-size: 15px;">Detail Produk</span>
+        <div style="width: 36px;"></div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-img">
+          <img id="detailImg" src="" alt="Produk">
+        </div>
+        <h2 class="detail-title" id="detailTitle">Nama Produk</h2>
+        <div class="detail-price-row">
+          <div class="detail-price" id="detailPrice">Rp 0</div>
+          <div class="qty-pill">
+            <button onclick="changeDetailQty(-1)">-</button>
+            <span id="detailQty" style="font-weight: 600;">1</span>
+            <button onclick="changeDetailQty(1)">+</button>
+          </div>
+        </div>
+        <p class="detail-desc" id="detailDesc">Deskripsi produk.</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <button class="primary-btn" onclick="addFromDetail()">Tambah ke Keranjang</button>
+    </div>
+  </div>
+
+  <!-- 3. LAYAR KERANJANG / CART (KANAN PADA GAMBAR) -->
+  <div class="fullscreen-modal" id="cartModal">
+    <div style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+      <div class="modal-top">
+        <button class="icon-btn" onclick="closeCart()">&#10005;</button>
+
