@@ -193,7 +193,8 @@
       let pesan = "Halo WJ Mart Official, saya ingin memesan:\n\n", total = 0;
       cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx+1}. ${i.name} (${i.qty}x) = Rp ${sub.toLocaleString('id-ID')}\n`; });
       pesan += `\n*Total: Rp ${total.toLocaleString('id-ID')}*`;
-      window.location.href = "https://whatsapp.com" + encodeURIComponent(pesan);
+      window.location.href = "https://wa.me" + "6282228929331" + "?text=" + encodeURIComponent(pesan);
+
 
 
 
