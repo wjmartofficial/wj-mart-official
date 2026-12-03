@@ -162,3 +162,42 @@
     }
 
     function updateCartQty(id, d) {
+      function updateCartQty(id, d) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += d;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("topCartCount").innerText = totalItems;
+      document.getElementById("modalCartBadge").innerText = totalItems;
+      const list = document.getElementById("cartList");
+      if (!cart.length) { list.innerHTML = "<p style='text-align:center;color:#9ca3af;margin-top:40px'>Keranjang kosong</p>"; document.getElementById("cartTotal").innerText = "Rp 0"; return; }
+      let html = "", total = 0;
+      cart.forEach(i => {
+        total += i.price * i.qty;
+        html += `<div class="cart-row"><img src="${i.image}"><div style="flex:1"><b>${i.name}</b><br><small>Rp ${i.price.toLocaleString('id-ID')}</small></div><div class="qty-pill"><button onclick="updateCartQty(${i.id},-1)">-</button><span>${i.qty}</span><button onclick="updateCartQty(${i.id},1)">+</button></div></div>`;
+      });
+      list.innerHTML = html;
+      document.getElementById("cartTotal").innerText = "Rp " + total.toLocaleString('id-ID');
+    }
+
+    function openCart() { updateCartUI(); document.getElementById("cartModal").style.display = "flex"; }
+    function closeCart() { document.getElementById("cartModal").style.display = "none"; }
+
+    function checkoutWA() {
+      if (!cart.length) return alert("Pilih produk dulu!");
+      let pesan = "Halo WJ Mart Official, saya ingin memesan:\n\n", total = 0;
+      cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx+1}. ${i.name} (${i.qty}x) = Rp ${sub.toLocaleString('id-ID')}\n`; });
+      pesan += `\n*Total: Rp ${total.toLocaleString('id-ID')}*`;
+      window.open(`https://wa.me{NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
+
