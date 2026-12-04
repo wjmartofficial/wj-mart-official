@@ -4,12 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WJ Mart Official</title>
-  <meta property="og:title" content="WSHOP - Katalog Belanja Sembako & Kebutuhan Harian" />
-<meta property="og:description" content="Belanja minyak goreng, beras, telur, mie instan, dan kebutuhan dapur dengan harga hemat. Cek katalog lengkapnya di sini!" />
-<meta property="og:image" content="https://vercel.app" />
-<meta property="og:url" content="https://vercel.app" />
-<meta property="og:type" content="website" />
-<style>
+  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
     body { background: #f4f6f9; color: #1f2937; padding-bottom: 30px; }
     header { background: #fff; padding: 16px 16px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
@@ -63,7 +58,9 @@
   </header>
 
   <div class="section-title">Katalog Produk</div>
-  <div class="katalog" id="productGrid"></div>
+  <div class="katalog" id="productGrid">
+    <p style="padding:10px; color:#6b7280;">Memuat produk dari database...</p>
+  </div>
 
   <div class="modal" id="detailModal">
     <div>
@@ -105,33 +102,41 @@
   </div>
 
   <script>
-    const NOMOR_WA = "6282228929331";
-    const products = [
-      { id: 1, name: "Minyak Fortune 2 Liter", price: 44000, category: "sembako", image: "image_f0866b07.jpg", desc: "Minyak goreng Fortune pouch 2 liter." },
-      { id: 2, name: "Beras SB 5kg", price: 82500, category: "sembako", image: "image_e0a7ff08.jpg", desc: "Beras premium Cap SB kemasan 5 kg." },
-      { id: 3, name: "Beras Ueenak 5kg", price: 82500, category: "sembako", image: "image_8c5e39c0.jpg", desc: "Beras premium Ueenaakk kemasan 5 kg." },
-      { id: 4, name: "Telor 1kg", price: 22500, category: "sembako", image: "image_13df587e.jpg", desc: "Telur ayam negeri segar berat 1 kg." },
-      { id: 5, name: "Mie Sedaap Goreng (5 Pcs)", price: 14000, category: "mie", image: "eiycqid-11134207-81ztp-mr28unxihp8hd6.jpg", desc: "Paket 5 bungkus Mie Sedaap Goreng." },
-      { id: 6, name: "Mie Sedaap Soto (Satuan)", price: 2700, category: "mie", image: "fyro7id-11134207-81zti-ms5am9f0oc94c7.jpg", desc: "Mie Sedaap kuah rasa soto satuan." },
-      { id: 7, name: "Bawang Merah 1kg", price: 24000, category: "bumbu", image: "Screenshot_2026_1024_070025.jpg", desc: "Bawang merah segar berat 1 kg." }
-    ];
+    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_KEY = "sb_publishable_qCojePuLJBOT4kzDB6yqFg_-HpCDj97";
 
+    let products = [];
     let currentCategory = "all", cart = [], selectedProduct = null, detailQuantity = 1;
+
+    async function loadProducts() {
+      try {
+        const res = await fetch(SUPABASE_URL, {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          }
+        });
+        products = await res.json();
+        renderProducts();
+      } catch (e) {
+        document.getElementById("productGrid").innerHTML = "<p style='color:red'>Gagal memuat produk.</p>";
+      }
+    }
 
     function renderProducts() {
       const key = document.getElementById("searchInput").value.toLowerCase();
       const grid = document.getElementById("productGrid");
       grid.innerHTML = "";
-      products.filter(p => (currentCategory === "all" || p.category === currentCategory) && p.name.toLowerCase().includes(key)).forEach(p => {
+      products.filter(p => (currentCategory === "all" || p.kategori === currentCategory) && p.nama.toLowerCase().includes(key)).forEach(p => {
         grid.innerHTML += `
           <div class="produk-card" onclick="openDetail(${p.id})">
             <div class="img-box">
-              <img src="${p.image}">
+              <img src="${p.foto}" alt="${p.nama}">
               <button class="quick-add" onclick="event.stopPropagation(); addToCart(${p.id}, 1)">+</button>
             </div>
             <div>
-              <div class="card-price">Rp ${p.price.toLocaleString('id-ID')}</div>
-              <div class="card-title">${p.name}</div>
+              <div class="card-price">Rp ${Number(p.harga).toLocaleString('id-ID')}</div>
+              <div class="card-title">${p.nama}</div>
             </div>
           </div>`;
       });
@@ -147,10 +152,10 @@
     function openDetail(id) {
       selectedProduct = products.find(p => p.id === id);
       detailQuantity = 1;
-      document.getElementById("detailImg").src = selectedProduct.image;
-      document.getElementById("detailTitle").innerText = selectedProduct.name;
-      document.getElementById("detailPrice").innerText = "Rp " + selectedProduct.price.toLocaleString('id-ID');
-      document.getElementById("detailDesc").innerText = selectedProduct.desc;
+      document.getElementById("detailImg").src = selectedProduct.foto;
+      document.getElementById("detailTitle").innerText = selectedProduct.nama;
+      document.getElementById("detailPrice").innerText = "Rp " + Number(selectedProduct.harga).toLocaleString('id-ID');
+      document.getElementById("detailDesc").innerText = selectedProduct.deskripsi || "";
       document.getElementById("detailQty").innerText = 1;
       document.getElementById("detailModal").style.display = "flex";
     }
@@ -166,8 +171,7 @@
       updateCartUI();
     }
 
-   
-      function updateCartQty(id, d) {
+    function updateCartQty(id, d) {
       const item = cart.find(i => i.id === id);
       if (!item) return;
       item.qty += d;
@@ -179,36 +183,5 @@
       const totalItems = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("topCartCount").innerText = totalItems;
       document.getElementById("modalCartBadge").innerText = totalItems;
-      const list = document.getElementById("cartList");
-      if (!cart.length) { list.innerHTML = "<p style='text-align:center;color:#9ca3af;margin-top:40px'>Keranjang kosong</p>"; document.getElementById("cartTotal").innerText = "Rp 0"; return; }
-      let html = "", total = 0;
-      cart.forEach(i => {
-        total += i.price * i.qty;
-        html += `<div class="cart-row"><img src="${i.image}"><div style="flex:1"><b>${i.name}</b><br><small>Rp ${i.price.toLocaleString('id-ID')}</small></div><div class="qty-pill"><button onclick="updateCartQty(${i.id},-1)">-</button><span>${i.qty}</span><button onclick="updateCartQty(${i.id},1)">+</button></div></div>`;
-      });
-      list.innerHTML = html;
-      document.getElementById("cartTotal").innerText = "Rp " + total.toLocaleString('id-ID');
-    }
 
-    function openCart() { updateCartUI(); document.getElementById("cartModal").style.display = "flex"; }
-    function closeCart() { document.getElementById("cartModal").style.display = "none"; }
-
-    function checkoutWA() {
-      if (!cart.length) return alert("Pilih produk dulu!");
-      let pesan = "Halo WJ Mart Official, saya ingin memesan:\n\n", total = 0;
-      cart.forEach((i, idx) => { const sub = i.price * i.qty; total += sub; pesan += `${idx+1}. ${i.name} (${i.qty}x) = Rp ${sub.toLocaleString('id-ID')}\n`; });
-      pesan += `\n*Total: Rp ${total.toLocaleString('id-ID')}*`;
-      window.location.href = "https://wa.me" + String.fromCharCode(47) + "6282228929331?text=" + encodeURIComponent(pesan);
-
-
-
-
-
-
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
 
