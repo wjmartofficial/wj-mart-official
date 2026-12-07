@@ -1,3 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Sembako Murah</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+        .product-code {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        .btn-wa {
+            display: block;
+            text-align: center;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-wa:hover {
+            background-color: #1ebe57;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Katalog Sembako</h1>
+    <p>Pesan mudah & cepat langsung melalui WhatsApp</p>
+</header>
+
+<div class="container">
+    <div class="grid" id="product-list"></div>
+</div>
+
+<footer>
+    &copy; 2026 Katalog Sembako | Hubungi WA: 0822-2892-9331
+</footer>
+
+<script>
+    const nomorWA = "6282228929331";
+
+    const produk = [
+        { kode: "MYK-01", nama: "Minyak Sania 2 Liter", harga: "Rp 46.000", gambar: "sania.jpg" },
+        { kode: "MYK-02", nama: "Minyak Fortune 2 Liter", harga: "Rp 46.000", gambar: "fortune.jpg" },
+        { kode: "TLR-01", nama: "Telur Omega (1 kg)", harga: "Rp 24.000", gambar: "telur.jpg" },
+        { kode: "BRS-01", nama: "Beras SB 5 kg", harga: "Rp 82.500", gambar: "beras-sb.jpg" },
+        { kode: "BRS-02", nama: "Beras SB 10 kg", harga: "Rp 165.000", gambar: "beras-sb.jpg" },
+        { kode: "BRS-03", nama: "Beras SB 25 kg", harga: "Rp 410.000", gambar: "beras-sb.jpg" },
+        { kode: "BRS-04", nama: "Beras UENAAK 5 kg", harga: "Rp 82.500", gambar: "beras-uenaak.jpg" },
+        { kode: "BRS-05", nama: "Beras UENAAK 10 kg", harga: "Rp 165.000", gambar: "beras-uenaak.jpg" },
+        { kode: "MIE-01", nama: "Mie Goreng Indomie (1 Karton)", harga: "Rp 126.500", gambar: "indomie.jpg" },
+        { kode: "MIE-02", nama: "Mie Goreng Sedaap Jumbo (5 pcs)", harga: "Rp 16.500", gambar: "miesedaap.jpg" },
+        { kode: "BMB-01", nama: "Bawang Merah (1 kg)", harga: "Rp 26.000", gambar: "bawang-merah.jpg" }
+    ];
+
+    const container = document.getElementById("product-list");
+
+    produk.forEach(item => {
+        const pesan = encodeURIComponent(`Halo, saya ingin memesan:\n- Produk: ${item.nama} (${item.kode})\n- Harga: ${item.harga}\n- Jumlah: `);
+        const linkWA = `https://wa.me{nomorWA}?text=${pesan}`;
+
+        const card = `
+            <div class="card">
+                <img src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://placeholder.com'">
+                <div class="card-body">
+                    <div>
+                        <div class="product-code">Kode: ${item.kode}</div>
+                        <div class="product-title">${item.nama}</div>
+                        <div class="product-price">${item.harga}</div>
+                    </div>
+                    <a href="${linkWA}" target="_blank" class="btn-wa">Pesan via WhatsApp</a>
+                </div>
+            </div>
+        `;
+        container.innerHTML += card;
+    });
+</script>
+
+</body>
+</html>
 
 
     
