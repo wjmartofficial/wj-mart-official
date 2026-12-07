@@ -7,19 +7,19 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
         body { background-color: #f4f6f9; color: #333; }
-        header { background-color: #2e7d32; color: white; text-align: center; padding: 20px 15px; }
+        header { background-color: #2e7d32; color: white; text-align: center; padding: 22px 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
         header h1 { font-size: 24px; margin-bottom: 5px; }
-        header p { font-size: 14px; opacity: 0.9; }
+        header p { font-size: 14px; opacity: 0.95; }
         .container { max-width: 1100px; margin: 25px auto; padding: 0 15px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-        .card img { width: 100%; height: 200px; object-fit: contain; background: #fff; padding: 10px; border-bottom: 1px solid #eee; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+        .card img { width: 100%; height: 200px; object-fit: contain; background: #fff; padding: 12px; border-bottom: 1px solid #eee; }
         .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
         .product-code { font-size: 11px; color: #888; margin-bottom: 4px; }
         .product-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #222; }
         .product-price { font-size: 18px; font-weight: bold; color: #e65100; margin-bottom: 15px; }
-        .btn-wa { display: block; text-align: center; background-color: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 14px; }
-        footer { text-align: center; padding: 20px; margin-top: 40px; color: #666; font-size: 13px; }
+        .btn-wa { display: block; text-align: center; background-color: #25D366; color: white; text-decoration: none; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 14px; }
+        footer { text-align: center; padding: 25px 15px; margin-top: 40px; color: #666; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -32,8 +32,9 @@
 <div class="container">
     <div class="grid">
 
+        <!-- 1. Minyak Sania -->
         <div class="card">
-            <img src="image_4042d9.jpg" alt="Minyak Sania 2 Liter">
+            <img src="sania.jpg" alt="Minyak Sania 2 Liter" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: MYK-01</div>
@@ -44,8 +45,9 @@
             </div>
         </div>
 
+        <!-- 2. Minyak Fortune -->
         <div class="card">
-            <img src="image_f0866b07.jpg" alt="Minyak Fortune 2 Liter">
+            <img src="fortune.jpg" alt="Minyak Fortune 2 Liter" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: MYK-02</div>
@@ -56,8 +58,9 @@
             </div>
         </div>
 
+        <!-- 3. Telur Omega -->
         <div class="card">
-            <img src="image_13df587e.jpg" alt="Telur Omega 1 kg">
+            <img src="telur.jpg" alt="Telur Omega 1 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: TLR-01</div>
@@ -68,8 +71,9 @@
             </div>
         </div>
 
+        <!-- 4. Beras SB 5 kg -->
         <div class="card">
-            <img src="image_e0a7ff08.jpg" alt="Beras SB 5 kg">
+            <img src="beras-sb.jpg" alt="Beras SB 5 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BRS-01</div>
@@ -80,8 +84,9 @@
             </div>
         </div>
 
+        <!-- 5. Beras SB 10 kg -->
         <div class="card">
-            <img src="image_e0a7ff08.jpg" alt="Beras SB 10 kg">
+            <img src="beras-sb.jpg" alt="Beras SB 10 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BRS-02</div>
@@ -92,8 +97,9 @@
             </div>
         </div>
 
+        <!-- 6. Beras SB 25 kg -->
         <div class="card">
-            <img src="image_e0a7ff08.jpg" alt="Beras SB 25 kg">
+            <img src="beras-sb.jpg" alt="Beras SB 25 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BRS-03</div>
@@ -104,8 +110,9 @@
             </div>
         </div>
 
+        <!-- 7. Beras UENAAK 5 kg -->
         <div class="card">
-            <img src="image_8c5e39c0.jpg" alt="Beras UENAAK 5 kg">
+            <img src="beras-uenaak.jpg" alt="Beras UENAAK 5 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BRS-04</div>
@@ -116,8 +123,9 @@
             </div>
         </div>
 
+        <!-- 8. Beras UENAAK 10 kg -->
         <div class="card">
-            <img src="image_8c5e39c0.jpg" alt="Beras UENAAK 10 kg">
+            <img src="beras-uenaak.jpg" alt="Beras UENAAK 10 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BRS-05</div>
@@ -128,8 +136,9 @@
             </div>
         </div>
 
+        <!-- 9. Mie Goreng Indomie -->
         <div class="card">
-            <img src="IMG_20261201_114644.jpg" alt="Mie Goreng Indomie 1 Karton">
+            <img src="indomie.jpg" alt="Mie Goreng Indomie 1 Karton" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: MIE-01</div>
@@ -140,8 +149,9 @@
             </div>
         </div>
 
+        <!-- 10. Mie Goreng Sedaap Jumbo -->
         <div class="card">
-            <img src="GANTI_FILE_MIESEDAAP.jpg" alt="Mie Goreng Sedaap Jumbo 5 pcs">
+            <img src="miesedaap.jpg" alt="Mie Goreng Sedaap Jumbo 5 pcs" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: MIE-02</div>
@@ -152,24 +162,12 @@
             </div>
         </div>
 
+        <!-- 11. Bawang Merah -->
         <div class="card">
-            <img src="GANTI_FILE_BAWANG.jpg" alt="Bawang Merah 1 kg">
+            <img src="bawang-merah.jpg" alt="Bawang Merah 1 kg" onerror="this.src='https://placehold.co'">
             <div class="card-body">
                 <div>
                     <div class="product-code">Kode: BMB-01</div>
                     <div class="product-title">Bawang Merah (1 kg)</div>
                     <div class="product-price">Rp 26.000</div>
                 </div>
-                <a href="https://wa.me" target="_blank" class="btn-wa">Pesan via WhatsApp</a>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<footer>
-    &copy; 2026 WJ Mart Official | Hubungi WA: 0822-2892-9331
-</footer>
-
-</body>
-</html>
