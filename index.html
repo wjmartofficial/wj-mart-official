@@ -118,15 +118,22 @@ const P=[
 ];
 let cart={},cat="all",cur=null,dq=1,pay="COD (Bayar di Tempat)";
 const rp=n=>"Rp "+n.toLocaleString("id-ID");
-function noImg(el,txt){el.onerror=null;el.src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120'><rect width='120' height='120' fill='%23eff6ff'/><text x='50%' y='50%' font-size='11' fill='%231a56db' text-anchor='middle' dominant-baseline='middle'>"+encodeURIComponent(txt)+"</text></svg>";}
 function render(){
   const k=document.getElementById("q").value.toLowerCase();
   const f=P.filter(x=>(cat==="all"||x.c===cat)&&x.n.toLowerCase().includes(k));
   document.getElementById("cnt").innerText=f.length+" produk";
-  document.getElementById("grid").innerHTML=f.map(x=>'<div class="card"><div class="iw" onclick="openDet('+x.id+')"><img src="'+x.i+'" onerror="noImg(this,\''+x.n+'\')"><button class="add" onclick="event.stopPropagation();add('+x.id+',1)">+</button></div><div onclick="openDet('+x.id+')"><div style="font-size:15px;font-weight:800">'+rp(x.p)+'</div><div style="font-size:13px;color:#64748b">'+x.n+'</div></div></div>').join("");
+  document.getElementById("grid").innerHTML=f.map(x=>'<div class="card"><div class="iw" onclick="openDet('+x.id+')"><img src="'+x.i+'" alt="'+x.n+'"><button class="add" onclick="event.stopPropagation();add('+x.id+',1)">+</button></div><div onclick="openDet('+x.id+')"><div style="font-size:15px;font-weight:800">'+rp(x.p)+'</div><div style="font-size:13px;color:#64748b">'+x.n+'</div></div></div>').join("");
 }
 function setCat(c,b){cat=c;document.getElementById("q").value="";document.querySelectorAll(".pill").forEach(e=>e.classList.remove("on"));b.classList.add("on");render()}
 function add(id,q){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];sync()}
 function sync(){
   let c=0,t=0;
   for(const id in cart){const x=P.find(i=>i.id==id);if(x){c+=cart[id];t+=x.p*cart[id]}}
+  ["bTop","bFloat","bCart"].forEach(i=>document.getElementById(i).innerText=c);
+  ["tFloat","tCart"].forEach(i=>document.getElementById(i).innerText=rp(t));
+  document.getElementById("fbar").classList.toggle("show",c>0);
+}
+function openDet(id){
+  cur=P.find(x=>x.id===id);dq=1;
+  document.getElementById("dImg").src=cur.i;
+  document.getElementById("dName").innerText=cur.n;
