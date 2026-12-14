@@ -1,363 +1,139 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WJ Mart Official - Sembako</title>
-    <style>
-        :root {
-            --primary: #1a56db;
-            --text: #0f172a;
-            --muted: #64748b;
-            --border: #e2e8f0;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: #e8eef5;
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-        }
-        .app-shell {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background: #ffffff;
-            position: relative;
-            padding-bottom: 95px;
-            box-shadow: 0 0 25px rgba(0,0,0,0.06);
-        }
-        .header {
-            padding: 14px 16px 8px;
-            background: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .store-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .cart-pill-top {
-            background: #eff6ff;
-            color: var(--primary);
-            border: none;
-            border-radius: 50px;
-            padding: 6px 12px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .search-box {
-            display: flex;
-            align-items: center;
-            background: #f1f5f9;
-            border-radius: 12px;
-            padding: 10px 14px;
-            gap: 8px;
-        }
-        .search-box input {
-            border: none;
-            background: transparent;
-            outline: none;
-            width: 100%;
-            font-size: 14px;
-        }
-        .categories {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 12px 16px;
-            scrollbar-width: none;
-        }
-        .categories::-webkit-scrollbar {
-            display: none;
-        }
-        .cat-pill {
-            padding: 8px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: #f8fafc;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--muted);
-            white-space: nowrap;
-            cursor: pointer;
-        }
-        .cat-pill.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        .section-head {
-            padding: 6px 16px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .section-head h2 {
-            font-size: 16px;
-            font-weight: 700;
-        }
-        .section-head span {
-            font-size: 12px;
-            color: var(--primary);
-            font-weight: 600;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            padding: 0 16px;
-        }
-        .product-card {
-            background: #fff;
-            border: 1px solid #f1f5f9;
-            border-radius: 14px;
-            padding: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .img-wrap {
-            position: relative;
-            width: 100%;
-            height: 125px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-        .img-wrap img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        .quick-add {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            color: var(--primary);
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-        }
-        .p-price {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--text);
-            margin-bottom: 2px;
-        }
-        .p-name {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.3;
-            cursor: pointer;
-        }
-        .brands-row {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 4px 16px 16px;
-            scrollbar-width: none;
-        }
-        .brands-row::-webkit-scrollbar {
-            display: none;
-        }
-        .brand-card {
-            min-width: 85px;
-            height: 56px;
-            border-radius: 12px;
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 12px;
-            color: var(--primary);
-            padding: 6px;
-            cursor: pointer;
-        }
-        .floating-cart {
-            position: fixed;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 448px;
-            background: var(--primary);
-            color: #fff;
-            border-radius: 14px;
-            padding: 13px 18px;
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 8px 20px rgba(26, 86, 219, 0.35);
-            cursor: pointer;
-            z-index: 20;
-        }
-        .floating-cart.show {
-            display: flex;
-        }
-        .screen-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.45);
-            display: none;
-            justify-content: center;
-            z-index: 50;
-        }
-        .screen-modal.open {
-            display: flex;
-        }
-        .screen-container {
-            width: 100%;
-            max-width: 480px;
-            height: 100%;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-        .screen-top {
-            padding: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #f1f5f9;
-            position: sticky;
-            top: 0;
-            background: #fff;
-        }
-        .icon-btn {
-            background: #f1f5f9;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .detail-body, .cart-body {
-            padding: 16px;
-            flex: 1;
-        }
-        .detail-img {
-            width: 100%;
-            height: 210px;
-            object-fit: contain;
-            margin-bottom: 14px;
-        }
-        .detail-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-        .detail-sub {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-        .detail-price-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .detail-price {
-            font-size: 22px;
-            font-weight: 800;
-        }
-        .qty-pill {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            border: 1px solid var(--border);
-            padding: 6px 14px;
-            border-radius: 50px;
-        }
-        .qty-btn {
-            border: none;
-            background: transparent;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--primary);
-            cursor: pointer;
-        }
-        .also-section {
-            margin-top: 10px;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 14px;
-        }
-        .also-row {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-top: 8px;
-        }
-        .also-card {
-            min-width: 110px;
-            border: 1px solid #f1f5f9;
-            border-radius: 12px;
-            padding: 8px;
-            cursor: pointer;
-        }
-        .also-card img {
-            width: 100%;
-            height: 60px;
-            object-fit: contain;
-            margin-bottom: 4px;
-        }
-        .bottom-action, .cart-footer {
-            padding: 14px 16px;
-            border-top: 1px solid var(--border);
-            background: #fff;
-            position: sticky;
-            bottom: 0;
-        }
-        .cart-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .primary-btn {
-            width: 100%;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .cart-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .cart-item img {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WJ Mart Official</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#e8eef5;color:#0f172a;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;background:#fff;padding-bottom:90px;position:relative}
+.head{padding:14px 16px 8px;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #f1f5f9}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cbtn{background:#eff6ff;color:#1a56db;border:none;border-radius:50px;padding:6px 12px;font-weight:700;cursor:pointer}
+.sbox{display:flex;align-items:center;background:#f1f5f9;border-radius:12px;padding:10px 14px;gap:8px}
+.sbox input{border:none;background:transparent;outline:none;width:100%;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
+.pill{padding:7px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;font-size:13px;font-weight:600;color:#64748b;white-space:nowrap;cursor:pointer}
+.pill.on{background:#1a56db;color:#fff;border-color:#1a56db}
+.sec{padding:6px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#fff;border:1px solid #f1f5f9;border-radius:14px;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between}
+.iw{position:relative;height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;cursor:pointer}
+.iw img{max-width:100%;max-height:100%;object-fit:contain}
+.add{position:absolute;top:0;right:0;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #e2e8f0;color:#1a56db;font-size:18px;font-weight:700;cursor:pointer}
+.fbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:#1a56db;color:#fff;border-radius:14px;padding:13px 18px;display:none;justify-content:space-between;align-items:center;cursor:pointer;z-index:20}
+.fbar.show{display:flex}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:480px;height:100%;background:#fff;display:flex;flex-direction:column;overflow-y:auto}
+.mtop{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;position:sticky;top:0;background:#fff}
+.ibtn{background:#f1f5f9;border:none;width:34px;height:34px;border-radius:50%;font-weight:700;cursor:pointer}
+.qpill{display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;padding:5px 12px;border-radius:50px}
+.qbtn{border:none;background:none;font-size:18px;font-weight:700;color:#1a56db;cursor:pointer}
+.pbtn{width:100%;background:#1a56db;color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}
+.crow img{width:50px;height:50px;object-fit:contain;border-radius:8px}
+.box{margin-top:14px;background:#f8fafc;border-radius:12px;padding:12px;border:1px solid #e2e8f0}
+.inp{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;margin-top:4px;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.pay{padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.pay.on{border-color:#1a56db;background:#eff6ff;color:#1a56db}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="top">
+      <strong>📍 WJ Mart Official</strong>
+      <button class="cbtn" onclick="openCart()">🛒 <span id="bTop">0</span></button>
+    </div>
+    <div class="sbox"><span>🔍</span><input id="q" placeholder="Cari beras, minyak, mie, telur..." onkeyup="render()"></div>
+  </div>
+  <div class="cats">
+    <button class="pill on" onclick="setCat('all',this)">Semua</button>
+    <button class="pill" onclick="setCat('minyak',this)">🧴 Minyak</button>
+    <button class="pill" onclick="setCat('beras',this)">🌾 Beras</button>
+    <button class="pill" onclick="setCat('telur',this)">🥚 Telur</button>
+    <button class="pill" onclick="setCat('mie',this)">🍜 Mie Instan</button>
+  </div>
+  <div class="sec"><h3 style="font-size:16px">Offers &amp; Sembako</h3><span id="cnt" style="font-size:12px;color:#1a56db;font-weight:600">8 produk</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="fbar" id="fbar" onclick="openCart()">
+    <div><div style="font-size:12px"><span id="bFloat">0</span> item dipilih</div><div style="font-size:16px;font-weight:800" id="tFloat">Rp 0</div></div>
+    <div style="font-weight:700">Lihat Cart →</div>
+  </div>
+</div>
+
+<div class="modal" id="mDet">
+  <div class="sheet">
+    <div class="mtop"><button class="ibtn" onclick="cls('mDet')">←</button><strong>Detail Produk</strong><button class="ibtn" onclick="cls('mDet');openCart()">🛒</button></div>
+    <div style="padding:16px;flex:1">
+      <img id="dImg" style="width:100%;height:200px;object-fit:contain;margin-bottom:12px">
+      <h2 id="dName" style="font-size:20px;margin-bottom:4px"></h2>
+      <p id="dDesc" style="font-size:13px;color:#64748b;margin-bottom:16px"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong id="dPrice" style="font-size:22px"></strong>
+        <div class="qpill"><button class="qbtn" onclick="cQty(-1)">−</button><strong id="dQty">1</strong><button class="qbtn" onclick="cQty(1)">+</button></div>
+      </div>
+    </div>
+    <div style="padding:14px 16px;border-top:1px solid #e2e8f0"><button class="pbtn" onclick="addDet()">Add to Cart</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mCart">
+  <div class="sheet">
+    <div class="mtop"><button class="ibtn" onclick="cls('mCart')">✕</button><strong>Keranjang Belanja</strong><span id="bCart" style="font-weight:700;color:#1a56db">0</span></div>
+    <div style="padding:16px;flex:1">
+      <div id="cList"></div>
+      <div class="box" id="cBox">
+        <label style="font-size:12px;font-weight:700">Nama Penerima *</label>
+        <input id="cNama" class="inp" placeholder="Masukkan nama Anda">
+        <label style="font-size:12px;font-weight:700">Alamat Pengiriman *</label>
+        <input id="cAlamat" class="inp" placeholder="Tulis alamat lengkap / patokan">
+        <label style="font-size:12px;font-weight:700">Metode Pembayaran</label>
+        <div class="pgrid">
+          <button type="button" class="pay on" id="pCOD" onclick="setPay('COD (Bayar di Tempat)')">💵 COD</button>
+          <button type="button" class="pay" id="pTF" onclick="setPay('Transfer Bank')">🏦 Transfer</button>
+        </div>
+      </div>
+    </div>
+    <div id="cFoot" style="padding:14px 16px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center">
+      <div><small style="display:block;font-size:11px;color:#64748b">Total belanja</small><strong id="tCart" style="font-size:18px">Rp 0</strong></div>
+      <button onclick="sendWA()" style="background:#1a56db;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-weight:700;cursor:pointer">Pesan via WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const P=[
+{id:1,n:"Sania 2 Liter",p:44000,c:"minyak",i:"image_4042d9.jpg",d:"Minyak Goreng Sania Pouch 2 Liter"},
+{id:2,n:"Fortune 2 Liter",p:44000,c:"minyak",i:"image_f0866b07.jpg",d:"Minyak Goreng Fortune Pouch 2 Liter"},
+{id:3,n:"Beras SB 5 Kg",p:82500,c:"beras",i:"image_e0a7ff08.jpg",d:"Beras Premium SB Kemasan 5 Kg"},
+{id:4,n:"Beras Uenaak 5 Kg",p:82500,c:"beras",i:"image_8c5e39c0.jpg",d:"Beras Kualitas Pilihan Uenaak 5 Kg"},
+{id:5,n:"Telur Omega 1 Kg",p:24000,c:"telur",i:"image_13df587e.jpg",d:"Telur Ayam Negeri Omega-3 Segar 1 Kg"},
+{id:6,n:"Mie Sedaap Goreng 5 Pcs",p:14000,c:"mie",i:"eiycqid-11134207-81ztp-mr28unxihp8hd6.jpg",d:"Paket Hemat 5 Bungkus Mie Sedaap Goreng"},
+{id:7,n:"Mie Sedaap Soto 1 Dus",p:115000,c:"mie",i:"fyro7id-11134207-81zti-ms5am9f0oc94c7.jpg",d:"Mie Sedaap Kuah Soto 1 Dus (40 Pcs)"},
+{id:8,n:"Indomie Goreng 1 Dus",p:120000,c:"mie",i:"em4qdid-11134207-822wj-mpipglaii7ep89.jpg",d:"Indomie Mi Goreng Original 1 Dus (40 Pcs)"}
+];
+let cart={},cat="all",cur=null,dq=1,pay="COD (Bayar di Tempat)";
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+function render(){
+  const k=document.getElementById("q").value.toLowerCase();
+  const f=P.filter(x=>(cat==="all"||x.c===cat)&&x.n.toLowerCase().includes(k));
+  document.getElementById("cnt").innerText=f.length+" produk";
+  document.getElementById("grid").innerHTML=f.map(x=>`<div class="card"><div class="iw" onclick="openDet(${x.id})"><img src="${x.i}" onerror="this.src='https://placehold.co{encodeURIComponent(x.n)}'"><button class="add" onclick="event.stopPropagation();add(${x.id},1)">+</button></div><div onclick="openDet(${x.id})"><div style="font-size:15px;font-weight:800">${rp(x.p)}</div><div style="font-size:13px;color:#64748b">${x.n}</div></div></div>`).join("");
+}
+function setCat(c,b){cat=c;document.querySelectorAll(".pill").forEach(e=>e.classList.remove("on"));b.classList.add("on");render()}
+function add(id,q){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];sync()}
+function sync(){
+  let c=0,t=0;
+  for(const id in cart){const x=P.find(i=>i.id==id);if(x){c+=cart[id];t+=x.p*cart[id]}}
+  ["bTop","bFloat","bCart"].forEach(i=>document.getElementById(i).innerText=c);
+  ["tFloat","tCart"].forEach(i=>document.getElementById(i).innerText=rp(t));
+  document.getElementById("fbar").classList.toggle("show",c>0);
+}
+function openDet(id){
+  cur=P.find(x=>x.id===id);dq=1;
+  document.getElementById("dImg").src=cur.i;
+  document.getElementById("dName").innerText=cur.n;
