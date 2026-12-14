@@ -137,3 +137,34 @@ function openDet(id){
   cur=P.find(x=>x.id===id);dq=1;
   document.getElementById("dImg").src=cur.i;
   document.getElementById("dName").innerText=cur.n;
+  document.getElementById("dDesc").innerText=cur.d;
+  document.getElementById("dPrice").innerText=rp(cur.p);
+  document.getElementById("dQty").innerText=1;
+  document.getElementById("mDet").classList.add("open");
+}
+function cQty(d){dq=Math.max(1,dq+d);document.getElementById("dQty").innerText=dq}
+function addDet(){if(cur){add(cur.id,dq);cls("mDet")}}
+function openCart(){
+  const ids=Object.keys(cart),l=document.getElementById("cList"),b=document.getElementById("cBox"),f=document.getElementById("cFoot");
+  if(!ids.length){l.innerHTML='<p style="text-align:center;color:#64748b;padding:30px 0">Keranjang masih kosong.</p>';b.style.display="none";f.style.display="none"}
+  else{
+    b.style.display="block";f.style.display="flex";
+    l.innerHTML=ids.map(id=>{const x=P.find(i=>i.id==id),q=cart[id];return'<div class="crow"><img src="'+x.i+'"><div style="flex:1"><strong style="font-size:14px">'+x.n+'</strong><div style="font-size:13px;font-weight:700;color:#1a56db">'+rp(x.p*q)+'</div></div><div class="qpill" style="padding:3px 10px;gap:8px"><button class="qbtn" onclick="add('+x.id+',-1);openCart()">−</button><strong>'+q+'</strong><button class="qbtn" onclick="add('+x.id+',1);openCart()">+</button></div></div>'}).join("");
+  }
+  document.getElementById("mCart").classList.add("open");
+}
+function setPay(m){pay=m;document.getElementById("pCOD").classList.toggle("on",m.includes("COD"));document.getElementById("pTF").classList.toggle("on",m.includes("Transfer"))}
+function sendWA(){
+  const ids=Object.keys(cart),nm=document.getElementById("cNama").value.trim(),al=document.getElementById("cAlamat").value.trim();
+  if(!nm||!al){alert("Isi Nama dan Alamat terlebih dahulu.");return}
+  let txt="Halo *WJ Mart Official*, saya mau pesan:\n\n",tot=0;
+  ids.forEach((id,i)=>{const x=P.find(k=>k.id==id),q=cart[id],s=x.p*q;tot+=s;txt+=(i+1)+". "+x.n+" ("+q+"x) = "+rp(s)+"\n"});
+  txt+="\n*Total: "+rp(tot)+"*\n*Nama:* "+nm+"\n*Alamat:* "+al+"\n*Pembayaran:* "+pay;
+  const proto="https"+"://";
+  window.open(proto+"wa.me/6282228929331?text="+encodeURIComponent(txt),"_blank");
+}
+function cls(id){document.getElementById(id).classList.remove("open")}
+render();
+</script>
+</body>
+</html>
