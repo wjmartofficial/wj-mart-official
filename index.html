@@ -154,16 +154,49 @@ function openCart(){
   document.getElementById("mCart").classList.add("open");
 }
 function setPay(m){pay=m;document.getElementById("pCOD").classList.toggle("on",m.includes("COD"));document.getElementById("pTF").classList.toggle("on",m.includes("Transfer"))}
-function sendWA(){
+async function sendWA(){
   const ids=Object.keys(cart),nm=document.getElementById("cNama").value.trim(),al=document.getElementById("cAlamat").value.trim();
   if(!nm||!al){alert("Isi Nama dan Alamat terlebih dahulu.");return}
-  let txt="Halo *WJ Mart Official*, saya mau pesan:\n\n",tot=0;
-  ids.forEach((id,i)=>{const x=P.find(k=>k.id==id),q=cart[id],s=x.p*q;tot+=s;txt+=(i+1)+". "+x.n+" ("+q+"x) = "+rp(s)+"\n"});
-  txt+="\n*Total: "+rp(tot)+"*\n*Nama:* "+nm+"\n*Alamat:* "+al+"\n*Pembayaran:* "+pay;
+
+  let txt="Halo *WJ Mart Official*, saya mau pesan:\n\n",tot=0,itemsList=[];
+  ids.forEach((id,i)=>{
+    const x=P.find(k=>k.id==id),q=cart[id],s=x.p*q;
+    tot+=s;
+    txt+=(i+1)+". "+x.n+" ("+q+"x) = "+rp(s)+"\n";
+    itemsList.push({id:x.id, nama:x.n, qty:q, harga:x.p, subtotal:s});
+  });
+  txt+="\n*Total: "+rp(tot)+"*\nNama: *"+nm+"*\nAlamat: *"+al+"*\nPembayaran: *"+pay+"*";
+
+  // Kirim data pesanan ke tabel 'orders' Supabase
+  const SUPABASE_URL = 'https://supabase.co';
+  const SUPABASE_KEY = 'TEMPEL_PUBLISHABLE_KEY_SB_PUBLIS_ANDA';
+
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        nama_pelanggan: nm,
+        alamat: al,
+        items: itemsList,
+        total_harga: tot,
+        status_pesanan: pay
+      })
+    });
+  } catch (err) {
+    console.error("Gagal simpan ke Supabase:", err);
+  }
+
   const proto="https"+"://";
   window.open(proto+"wa.me/6282228929331?text="+encodeURIComponent(txt),"_blank");
 }
-function cls(id){document.getElementById(id).classList.remove("open")}
+
+  function cls(id){document.getElementById(id).classList.remove("open")}
 render();
 </script>
 </body>
